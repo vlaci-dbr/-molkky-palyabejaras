@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pályabejárás 2026 - Jégmölkky Agárd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #1e40af 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Hópehely animáció */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1.5em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .emoji-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .report-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .status-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .status-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .status-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .status-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status-ok {
+            color: #2ecc71;
+        }
+
+        .status-warning {
+            color: #f39c12;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            font-size: 1.1em;
+        }
+
+        .ice-warning {
+            background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+            color: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .ice-proof-section {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .ice-proof-section h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+
+        .ice-proof-image {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            margin: 20px auto;
+            display: block;
+        }
+
+        .ice-warning h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .ice-meter {
+            background: #fff;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 15px auto;
+            max-width: 400px;
+        }
+
+        .ice-meter-fill {
+            background: linear-gradient(90deg, #74b9ff, #0984e3);
+            height: 30px;
+            border-radius: 7px;
+            width: 35%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .widget-section {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .widget-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .widget-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .widget-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.8;
+        }
+
+        .fun-facts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .fun-fact {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hópelyhek -->
+    <div class="snowflakes" aria-hidden="true">
+        <script>
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = ['❄', '❅', '❆', '✻', '✼'][Math.floor(Math.random() * 5)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.fontSize = (Math.random() * 1.5 + 0.8) + 'em';
+                document.querySelector('.snowflakes').appendChild(flake);
+            }
+        </script>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="emoji-title">🎿 ❄️ 🪵 ❄️ 🎿</div>
+            <h1>Jégmölkky Agárd 2026</h1>
+            <p class="subtitle">Pályabejárás és terepszemle</p>
+            <div class="date-badge">📅 2026. január 17. - Verseny napja!</div>
+        </header>
+
+        <section class="content-section widget-section">
+            <h2>💬 Kérdésed van? Beszélj Aladinnal!</h2>
+            <p>A szóvivőnk mindent tud a versenyről, szabályokról és programról!</p>
+            <div class="widget-container">
+                <!-- Placeholder a fix widget helyén -->
+            </div>
+        </section>
+
+        <!-- Fix pozíciójú widget - mindig látható -->
+        <div class="widget-fixed">
+            <elevenlabs-convai
+                agent-id="agent_6801keb00439fkya7mk9h1mj42s2"
+                avatar-image-url="pics/aladin_lamp.png"
+                action-text="Kérdezd Aladint!"
+                start-call-text="Beszélgetés indítása"
+                end-call-text="Beszélgetés vége"
+                listening-text="Figyelek..."
+                speaking-text="Aladin beszél..."
+            ></elevenlabs-convai>
+            <script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+        </div>
+
+        <section class="content-section">
+            <h2 style="text-align: center; margin-bottom: 25px;">📋 Helyszíni Felmérés Eredménye</h2>
+
+            <div class="report-card">
+                <div class="status-item">
+                    <div class="status-icon">🌨️</div>
+                    <div class="status-title">Hóvastagság</div>
+                    <p class="status-ok">✅ Tökéletes!</p>
+                    <p>Bőséges hótakaró a pályán</p>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-icon">🏔️</div>
+                    <div class="status-title">Terep Állapota</div>
+                    <p class="status-warning">⚠️ Havas, buckás</p>
+                    <p>Igazi téli terep!</p>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-icon">🧊</div>
+                    <div class="status-title">Jég Minősége</div>
+                    <p class="status-warning">⚠️ Fejlődik...</p>
+                    <p>Még vékony, de ígéretes!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 style="text-align: center; margin-bottom: 20px;">📸 Helyszíni Fotók</h2>
+            <p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">
+                A bátor felderítők testközelből vizsgálták a terepet! 🦸‍♀️🦸‍♂️
+            </p>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="pics/Aniko_palyaepites.jpg" alt="Anikó pályaépítés közben">
+                    <div class="gallery-caption">
+                        🧹 Anikó keményen dolgozik a pályán
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pics/laci_palyaepites.jpg" alt="Laci pályaépítés közben">
+                    <div class="gallery-caption">
+                        💪 Laci sem tétlenkedik
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ice-warning">
+            <h3>🧊 Jégvastagság Státusz</h3>
+            <p>A jég vastagsága még nem éri el a biztonságos szintet.</p>
+            <p><strong>Nem tart még fenn!</strong> De ne aggódjatok, 10 nap alatt sokat változhat!</p>
+            <div class="ice-meter">
+                <div class="ice-meter-fill">~35%</div>
+            </div>
+            <p style="margin-top: 15px;">🌡️ Szükséges: folyamatos fagyok | Jelenlegi trend: <strong>Biztató!</strong></p>
+        </div>
+
+        <div class="ice-proof-section">
+            <h3>🚨 BIZONYÍTÉK: A jég még NEM tart fenn! 🚨</h3>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">
+                Anikó személyesen tesztelte a jég teherbírását...
+            </p>
+            <img src="pics/Aniko_portrait.jpg" alt="Anikó teszteli a jég vastagságát" class="ice-proof-image">
+        </div>
+
+        <section class="content-section">
+            <div class="fun-facts">
+                <div class="fun-fact">🪵 Mölkky pálya: KÉSZ</div>
+                <div class="fun-fact">☃️ Hóember-építés: LEHETSÉGES</div>
+                <div class="fun-fact">🔥 Tűzrakóhely: ELÉRHETŐ</div>
+                <div class="fun-fact">🎵 Hangulat: GARANTÁLT</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>🏆 Jégmölkky Agárd 2026 - "Jégből faragott verseny, tűzforró hangulat" 🏆</p>
+            <p style="margin-top: 10px;">📍 Agárd, Chernel István utca 59. | 📅 2026. január 17.</p>
+        </footer>
+    </div>
+</body>
+</html>
